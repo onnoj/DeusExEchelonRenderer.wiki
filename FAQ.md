@@ -5,6 +5,19 @@
 * Make sure to extract _all_ files from the RTX Remix zipfile (this includes the .trex folder), and make sure to select the correct renderer in Deus Exe.
 
 # FAQ
+### JC's flashlight (F12) doesn't work!
+In the original game, JC's light isn't really a lightsource, it's more of a masking operation in something like Photoshop.
+So, I've hacked in a spotlight. Sadly, at the time of writing, in the latest official release of RTX Remix, spotlight orientations are not updated instantly. This is fixed in a later (but unreleased) version of RTX Remix. The good news is, you can grab the latest version! The even _better_ news is that this also improves the disco visuals in the Hong Kong level.
+
+### How do I get the latest cutting edge RTX Remix Version?
+1. Before doing anything, make sure everything works with the RTX Remix latest release. The steps below only work if applied on a working installation of RTX Remix!
+2. Go to the bridge-remix artifacts: https://github.com/NVIDIAGameWorks/bridge-remix/actions/workflows/build.yml
+3. click the latest green build
+4. scroll down, there should be three files, download the 'release' artifact. Extract theses files to your Deus Ex system folder, overwriting the existing files.
+5. Now go to the dxvk-remix artifacts: https://github.com/NVIDIAGameWorks/dxvk-remix/actions/workflows/build.yml
+6. click the latest green build
+7. Once more, scroll down, download the 'release' artifact. Extract these files to the .trex folder in your Deus Ex system folder, overwriting the existing files. Be sure to put them in the .trex folder!!
+
 ### The game doesn't start! What do I do?
 * While the renderer works out of the box for most people, there can be bugs, and there can be issues with your specific installation of Deus Ex, or Windows installation or configuration. To troubleshoot, you could try running the game with this renderer but without RTX Remix (see next question). If all fails, it's best to install with a completely clean installation of the game.
 
