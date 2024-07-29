@@ -12,10 +12,10 @@ So, I've hacked in a spotlight. Sadly, at the time of writing, in the latest off
 ### How do I get the latest cutting edge RTX Remix Version?
 1. Before doing anything, make sure everything works with the RTX Remix latest release. The steps below only work if applied on a working installation of RTX Remix!
 2. Go to the bridge-remix artifacts: https://github.com/NVIDIAGameWorks/bridge-remix/actions/workflows/build.yml
-3. click the latest green build
+3. click the latest green ___main___ build
 4. scroll down, there should be three files, download the 'release' artifact. Extract theses files to your Deus Ex system folder, overwriting the existing files.
 5. Now go to the dxvk-remix artifacts: https://github.com/NVIDIAGameWorks/dxvk-remix/actions/workflows/build.yml
-6. click the latest green build
+6. click the latest green ___main___  build
 7. Once more, scroll down, download the 'release' artifact. Extract these files to the **.trex folder in your Deus Ex system folder**, overwriting the existing files. Be sure to put them in the .trex folder!!
 
 ### The game doesn't start! What do I do?
