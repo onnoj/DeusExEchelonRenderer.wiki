@@ -39,18 +39,15 @@ The idea is that modders can replace individual textures with better high-resolu
 Artistically speaking, re-authoring each and every single texture from scratch would yield the best results. Realistically, that would require a large team of artists. Read on how to do mass texture replacement.
 
 # How to do mass texture replacement.
-## Using the CLI tool to organize the files
-(Section is work-in-progress)
-**omniversehelper.exe** has currently two modes of operation
+
+## About the CLI utility
+**omniversehelper.exe** is a helper utility that can help with the organisation of textures, as well as the ingestion and assignment of textures in the RTX Remix toolkit. It currently has two modes of operation:
 - copy
 - ingest
 
 Both modes of operation utilize the aformentioned textureDump.json file for input.
 The ***Copy*** operation is used to copy and rename files, and is used to help organize workloads. It can be used for example to group all 'wood' textures together.
 The ***Ingest*** operation is used to massively ingest and apply all texture overrides to the running RTX Remix Toolkit Omniverse session.
-
-### Copy
-How you use this depends on your workflow.
 
 For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="<deusexinstallfolder>\system\rtx-remix\captures\textures" --inputfilenameformat="%X.dds" --jsonfilter="path=(?i).*brick.*" --outputformat="${filename}" --output D:\deusextextures\original\brick\```
 copies all 'brick' textures to the specified folder. 
@@ -66,21 +63,21 @@ For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="
 
 ***Note!*** The copy operation doesn't really care about the format of the file. The various ML texture generation tools might take .dds for input and output a .png with some kind of different name format. The CLI tool can extract the remixhash from the name and match it against its .json file.
 
-### Ingest
+## Tutorial
 ***Note!*** The tutorial will sometimes use placeholders in paths and commands. Make sure to replace, for example, <DeusExGameFolder> with the path to where Deus Ex is installed. Nothing else has to be substituted, things like "${filename}" are meant as-is.
 
-#### Preparation
+### Preparation
 * The tutorial assumes you've completed the previous steps, and now have the .json exported by the renderer and .dds files exported by the rtx remix runtime.
 * Create a folder somewhere that can act as your workspace. All commands in this tutorial will be ran relative to this directory.
 * Copy <game>\system\textureDump.json into your workspace.
 * Download the latest devtools from the releases in GitHub, and extract omniversehelper.exe to <workspace>\tools\omniversehelper.exe.
 * In this example I'll use PBRFusion3 from here, but, the principle is the same for other tools as well. I've extracted PBRFusion3 to <workspace>\tools\PBRFusion3_portable
 
-#### Organizing the textures we want to upscale
+### Organizing the textures we want to upscale
 Use the following command to copy all Glass/Metal/Wood/etc textures into a folder that can be used with an upscaling tool, such as PBRFusion or PBRify.
 ```tools\OmniverseHelper.exe --jsondump=".\textureDump.json" --input="<DeusExGameFolder>\system\rtx-remix\captures\textures" copy --inputfilter="*.dds" -o import\raw --outputformat="${remixhash-hex}_${path}_${usize}x${vsize}.dds" --jsonfilter="path=(?i).*(Glass|Metal|Wood|Ceramic|Concrete|Earth|Electricity|Glass|Realistic|Signs|Sky|Stone|Stucco|TechMedium|Textile|Tile|Tiles|Tire|Wall_Objects|doors).*"```
 
-#### Upscale textures and generate texture maps
+### Upscale textures and generate texture maps
 First off, open the RTX Remix Toolkit (if you don't have this installed, follow the instructions on NVidia's RTX Remix/Omniverse website).
 If you haven't already, set up a new mod. I recommend creating a 'Remaster' based on the renderer's mod. That way your rtx mod inherits any fixes done in the renderer that require the renderer's rtx mod.
 
