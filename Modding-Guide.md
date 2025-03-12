@@ -77,7 +77,7 @@ For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="
 Use the following command to copy all Glass/Metal/Wood/etc textures into a folder that can be used with an upscaling tool, such as PBRFusion or PBRify.
 ```tools\OmniverseHelper.exe --jsondump=".\textureDump.json" --input="<DeusExGameFolder>\system\rtx-remix\captures\textures" copy --inputfilter="*.dds" -o import\raw --outputformat="${remixhash-hex}_${path}_${usize}x${vsize}.dds" --jsonfilter="path=(?i).*(Glass|Metal|Wood|Ceramic|Concrete|Earth|Electricity|Glass|Realistic|Signs|Sky|Stone|Stucco|TechMedium|Textile|Tile|Tiles|Tire|Wall_Objects|doors).*"```
 
-### Upscale textures and generate texture maps
+### Ingest upscaled textures and automatically assign them
 First off, open the RTX Remix Toolkit (if you don't have this installed, follow the instructions on NVidia's RTX Remix/Omniverse website).
 If you haven't already, set up a new mod. I recommend creating a 'Remaster' based on the renderer's mod. That way your rtx mod inherits any fixes done in the renderer that require the renderer's rtx mod.
 
@@ -88,4 +88,26 @@ Once the project has loaded, simply leave it open and running in the background.
 Next, run the CLI tool with the ingest command:
 ```tools\OmniverseHelper.exe --jsondump="textureDump.json" ingest --input="<path_to_upscaled_textures>"```
 In the case of PBRFusion3, the generated textures are in <workspace>\tools\PBRFusion3_portable\ComfyUI\output.
-Ingestion is a really slow process and can take hours depending on the number of textures.
+The output should look something like this:
+```
+2025/03/12 23:41:51 Processed 16 textures of 552 remaining; 12%.
+Done with package, setting overrides...
+C70D6D78DB24263B        DIFFUSE rtx\assets\ingested\overrides\CoreTexMetal.Metal\C70D6D78DB24263B_CoreTexMetal_Metal_ShipCombRivet_A_256x128_diffuse.a.rtex.dds
+C70D6D78DB24263B        ROUGHNESS       rtx\assets\ingested\overrides\CoreTexMetal.Metal\C70D6D78DB24263B_CoreTexMetal_Metal_ShipCombRivet_A_256x128_roughness.r.rtex.dds
+54F545B77E2B60A6        HEIGHT  rtx\assets\ingested\overrides\CoreTexMetal.Metal\54F545B77E2B60A6_CoreTexMetal_Metal_ShipYard_Box_A_128x256_height.h.rtex.dds
+C70D6D78DB24263B        NORMAL_DX       rtx\assets\ingested\overrides\CoreTexMetal.Metal\C70D6D78DB24263B_CoreTexMetal_Metal_ShipCombRivet_A_256x128_normal_OTH_Normal.n.rtex.dds
+1C053285C9A6C748        ROUGHNESS       rtx\assets\ingested\overrides\CoreTexMetal.Metal\1C053285C9A6C748_CoreTexMetal_Metal_DrtySilvMetal_A_roughness.r.rtex.dds
+1C053285C9A6C748        HEIGHT  rtx\assets\ingested\overrides\CoreTexMetal.Metal\1C053285C9A6C748_CoreTexMetal_Metal_DrtySilvMetal_A_height.h.rtex.dds
+54F545B77E2B60A6        ROUGHNESS       rtx\assets\ingested\overrides\CoreTexMetal.Metal\54F545B77E2B60A6_CoreTexMetal_Metal_ShipYard_Box_A_128x256_roughness.r.rtex.dds
+1C053285C9A6C748        DIFFUSE rtx\assets\ingested\overrides\CoreTexMetal.Metal\1C053285C9A6C748_CoreTexMetal_Metal_DrtySilvMetal_A_diffuse.a.rtex.dds
+1C053285C9A6C748        NORMAL_DX       rtx\assets\ingested\overrides\CoreTexMetal.Metal\1C053285C9A6C748_CoreTexMetal_Metal_DrtySilvMetal_A_normal_OTH_Normal.n.rtex.dds
+54F545B77E2B60A6        DIFFUSE rtx\assets\ingested\overrides\CoreTexMetal.Metal\54F545B77E2B60A6_CoreTexMetal_Metal_ShipYard_Box_A_128x256_diffuse.a.rtex.dds
+54F545B77E2B60A6        NORMAL_DX       rtx\assets\ingested\overrides\CoreTexMetal.Metal\54F545B77E2B60A6_CoreTexMetal_Metal_ShipYard_Box_A_128x256_normal_OTH_Normal.n.rtex.dds
+003AA6E189CFD629        DIFFUSE rtx\assets\ingested\overrides\CoreTexMetal.Metal\003AA6E189CFD629_CoreTexMetal_Metal_DrtyIronRevet_A_128x128_diffuse.a.rtex.dds
+003AA6E189CFD629        ROUGHNESS       rtx\assets\ingested\overrides\CoreTexMetal.Metal\003AA6E189CFD629_CoreTexMetal_Metal_DrtyIronRevet_A_128x128_roughness.r.rtex.dds
+003AA6E189CFD629        NORMAL_DX       rtx\assets\ingested\overrides\CoreTexMetal.Metal\003AA6E189CFD629_CoreTexMetal_Metal_DrtyIronRevet_A_128x128_normal_OTH_Normal.n.rtex.dds
+C70D6D78DB24263B        HEIGHT  rtx\assets\ingested\overrides\CoreTexMetal.Metal\C70D6D78DB24263B_CoreTexMetal_Metal_ShipCombRivet_A_256x128_height.h.rtex.dds
+003AA6E189CFD629        HEIGHT  rtx\assets\ingested\overrides\CoreTexMetal.Metal\003AA6E189CFD629_CoreTexMetal_Metal_DrtyIronRevet_A_128x128_height.h.rtex.dds
+```
+At the time of writing, texture ingestion is a really slow process and can take hours depending on the number of textures.
+Perhaps in future versions of the RTX Remix it will be faster.
