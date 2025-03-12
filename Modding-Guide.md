@@ -88,3 +88,4 @@ Once the project has loaded, simply leave it open and running in the background.
 Next, run the CLI tool with the ingest command:
 ```tools\OmniverseHelper.exe --jsondump="textureDump.json" ingest --input="<path_to_upscaled_textures>"```
 In the case of PBRFusion3, the generated textures are in <workspace>\tools\PBRFusion3_portable\ComfyUI\output.
+Ingestion is a really slow process and can take hours depending on the number of textures.
