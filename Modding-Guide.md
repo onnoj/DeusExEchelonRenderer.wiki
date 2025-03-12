@@ -64,7 +64,7 @@ For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="
 The --outputformat argument allows you to use data from the json, in the resulting filename.
 For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="<DeusEx>\system\rtx-remix\captures\textures" --inputfilenameformat="%X.dds" --outputformat="${package}_${name}_${remixhash-hex}.dds" --output tmp``` would output everything in the 'tmp' folder with names such as DeusExItems.Skins_BlackMaskTex_6a23ac2d75c19b56.dds
 
-***Note!*** The copy operation doesn't really care about the format of the file. The various ML texture generation tools might take .dds for input and output a .dds with some kind of different name. The CLI tool can extract the remixhash from the name and match it against its .json file.
+***Note!*** The copy operation doesn't really care about the format of the file. The various ML texture generation tools might take .dds for input and output a .png with some kind of different name format. The CLI tool can extract the remixhash from the name and match it against its .json file.
 
 ### Ingest
 ...to be continued...
