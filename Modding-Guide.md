@@ -111,3 +111,6 @@ C70D6D78DB24263B        HEIGHT  rtx\assets\ingested\overrides\CoreTexMetal.Metal
 ```
 At the time of writing, texture ingestion is a really slow process and can take hours depending on the number of textures.
 Perhaps in future versions of the RTX Remix it will be faster.
+
+After ingestion has finished, go back to the RTX Remix Toolkit and save the changes.
+Now the override textures should load automatically next time you run the game. You can also package your mod within the RTX Toolkit in order to distribute it.
