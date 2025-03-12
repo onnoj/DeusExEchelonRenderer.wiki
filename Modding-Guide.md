@@ -1,7 +1,10 @@
 (placeholder)
 
 # Requirements
-* This guide assumes that you have Deus Ex, RTX Remix and the renderer up and running. 
+This guide assumes that:
+* you have Deus Ex, RTX Remix and the renderer up and running. 
+* you have the modding tools downloaded. They should be in the 'release' section and called 
+DeusExEchelonRenderer-vX.X.XX-devtools.zip
 
 # Dumping all textures and obtaining textureDump.json
 A. Run Deus Ex with the commandline parameter -remixdev
@@ -29,3 +32,35 @@ C. Press alt+x, in the developer menu, go to the 'Enhancements' tab, disable 'En
 D. Close the game, now under <game>\System\rtx-remix\captures\textures, you should see all the .dds files:
 
 ![image](https://github.com/user-attachments/assets/2d41a0ba-776e-4b28-8135-7913243764c2)
+
+E. At this point, you could follow the standard RTX Remix Toolkit workflow, as documented on https://www.nvidia.com/en-us/geforce/rtx-remix/
+The idea is that modders can replace individual textures with better high-resolution ones, either made from scratch or upscaled.
+Artistically speaking, re-authoring each and every single texture from scratch would yield the best results. Realistically, that would require a large team of artists. Read on how to do mass texture replacement.
+
+# How to do mass texture replacement.
+## Using the CLI tool to organize the files
+(Section is work-in-progress)
+**omniversehelper.exe** has currently two modes of operation
+- copy
+- ingest
+
+Both modes of operation utilize the aformentioned textureDump.json file for input.
+The ***Copy*** operation is used to copy and rename files, and is used to help organize workloads. It can be used for example to group all 'wood' textures together.
+The ***Ingest*** operation is used to massively ingest and apply all texture overrides to the running RTX Remix Toolkit Omniverse session.
+
+### Copy
+How you use this depends on your workflow.
+
+For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="<deusexinstallfolder>\system\rtx-remix\captures\textures" --inputfilenameformat="%X.dds" --jsonfilter="path=(?i).*brick.*" --outputformat="${filename}" --output D:\deusextextures\original\brick\```
+copies all 'brick' textures to the specified folder. 
+
+Using the default arguments will copy all files to the output folder grouped by their package name. 
+
+For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="<DeusEx>\system\rtx-remix\captures\textures" --inputfilenameformat="%X.dds" --output tmp``` produces the following directory structure:
+
+![image](https://github.com/user-attachments/assets/6f17672b-337e-4f18-b088-4065676d8faf)
+
+The --outputformat argument allows you to use data from the json, in the resulting filename.
+For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="<DeusEx>\system\rtx-remix\captures\textures" --inputfilenameformat="%X.dds" --outputformat="${package}_${name}_${remixhash-hex}.dds" --output tmp``` would output everything in the 'tmp' folder with names such as DeusExItems.Skins_BlackMaskTex_6a23ac2d75c19b56.dds
+
+***Note!*** The copy operation doesn't really care about the format of the file. The various ML texture generation tools might take .dds for input and output a .dds with some kind of different name. The CLI tool can extract the remixhash from the name and match it against its .json file.
