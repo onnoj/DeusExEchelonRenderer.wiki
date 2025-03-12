@@ -64,3 +64,7 @@ The --outputformat argument allows you to use data from the json, in the resulti
 For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="<DeusEx>\system\rtx-remix\captures\textures" --inputfilenameformat="%X.dds" --outputformat="${package}_${name}_${remixhash-hex}.dds" --output tmp``` would output everything in the 'tmp' folder with names such as DeusExItems.Skins_BlackMaskTex_6a23ac2d75c19b56.dds
 
 ***Note!*** The copy operation doesn't really care about the format of the file. The various ML texture generation tools might take .dds for input and output a .dds with some kind of different name. The CLI tool can extract the remixhash from the name and match it against its .json file.
+
+### Ingest
+...to be continued...
+For now, check ```omniversehelper.exe ingest --help``` and the source code at https://github.com/onnoj/DeusExEchelonRenderer/blob/52c39fab525ba8ed1a1d813f521e5f66749bde44/TOOLS/omniversehelper/cmd_mass_ingest.go#L113
