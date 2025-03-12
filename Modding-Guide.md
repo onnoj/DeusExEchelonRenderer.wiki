@@ -67,5 +67,27 @@ For example: ```omniversehelper.exe copy --jsondump="textureDump.json" --input="
 ***Note!*** The copy operation doesn't really care about the format of the file. The various ML texture generation tools might take .dds for input and output a .png with some kind of different name format. The CLI tool can extract the remixhash from the name and match it against its .json file.
 
 ### Ingest
-...to be continued...
-For now, check ```omniversehelper.exe ingest --help``` and the source code at https://github.com/onnoj/DeusExEchelonRenderer/blob/52c39fab525ba8ed1a1d813f521e5f66749bde44/TOOLS/omniversehelper/cmd_mass_ingest.go#L113
+***Note!*** The tutorial will sometimes use placeholders in paths and commands. Make sure to replace, for example, <DeusExGameFolder> with the path to where Deus Ex is installed. Nothing else has to be substituted, things like "${filename}" are meant as-is.
+
+#### Preparation
+* The tutorial assumes you've completed the previous steps, and now have the .json exported by the renderer and .dds files exported by the rtx remix runtime.
+* Create a folder somewhere that can act as your workspace. All commands in this tutorial will be ran relative to this directory.
+* Copy <game>\system\textureDump.json into your workspace.
+* Download the latest devtools from the releases in GitHub, and extract omniversehelper.exe to <workspace>\tools\omniversehelper.exe.
+* In this example I'll use PBRFusion3 from here, but, the principle is the same for other tools as well. I've extracted PBRFusion3 to <workspace>\tools\PBRFusion3_portable
+
+#### Organizing the textures we want to upscale
+Use the following command to copy all Glass/Metal/Wood/etc textures into a folder that can be used with an upscaling tool, such as PBRFusion or PBRify.
+```tools\OmniverseHelper.exe --jsondump=".\textureDump.json" --input="<DeusExGameFolder>\system\rtx-remix\captures\textures" copy --inputfilter="*.dds" -o import\raw --outputformat="${remixhash-hex}_${path}_${usize}x${vsize}.dds" --jsonfilter="path=(?i).*(Glass|Metal|Wood|Ceramic|Concrete|Earth|Electricity|Glass|Realistic|Signs|Sky|Stone|Stucco|TechMedium|Textile|Tile|Tiles|Tire|Wall_Objects|doors).*"```
+
+#### Upscale textures and generate texture maps
+First off, open the RTX Remix Toolkit (if you don't have this installed, follow the instructions on NVidia's RTX Remix/Omniverse website).
+If you haven't already, set up a new mod. I recommend creating a 'Remaster' based on the renderer's mod. That way your rtx mod inherits any fixes done in the renderer that require the renderer's rtx mod.
+
+In this example, I set the project file location to <workspace>\rtx\DeusExRemixSampleMod.usda, and the Remix directory to <DeusExGameFolder>\System\rtx-remix
+
+Once the project has loaded, simply leave it open and running in the background.
+
+Next, run the CLI tool with the ingest command:
+```tools\OmniverseHelper.exe --jsondump="textureDump.json" ingest --input="<path_to_upscaled_textures>"```
+In the case of PBRFusion3, the generated textures are in <workspace>\tools\PBRFusion3_portable\ComfyUI\output.
