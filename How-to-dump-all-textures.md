@@ -21,7 +21,7 @@ You should see something like this:
 
 3. Press alt+x, in the developer menu, go to the 'Enhancements' tab, disable 'Enable Enhanced Assets', and then click 'Capture Scene'
 
-![image](https://github.com/user-attachments/assets/39256c3f-7f39-4514-870a-3eac98c86636)
+![image](https://github.com/user-attachments/assets/be2bdc43-61a4-4926-a484-0bffb00ffe74)
 
 
 4. Close the game, now under <game>\System\rtx-remix\captures\textures, you should see all the .dds files:
